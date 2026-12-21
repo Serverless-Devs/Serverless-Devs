@@ -1,7 +1,7 @@
 import inquirer from 'inquirer';
 import { spawn } from 'child_process';
 import inquirerPrompt from 'inquirer-autocomplete-prompt';
-import loadApplication from '@serverless-devs/load-application';
+import loadTemplate from './load-template';
 import chalk from 'chalk';
 import { last, split, trim, endsWith, concat, first, lowerCase } from 'lodash';
 import { emoji } from '@/utils';
@@ -174,7 +174,7 @@ export default class Manager {
   }
 
   private async executeInit() {
-    const appPath = await loadApplication(this.template, {
+    const appPath = await loadTemplate(this.template, {
       dest: this.options.dir && path.isAbsolute(this.options.dir) ? path.dirname(this.options.dir) : process.cwd(),
       logger,
       projectName: await this.getProjectName(),
